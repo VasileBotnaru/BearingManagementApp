@@ -1,0 +1,9 @@
+@BearingManagementApp.API_HostAddress = http://localhost:5119
+
+### Get All Bearings
+GET {{BearingManagementApp.API_HostAddress}}/api/Bearings/
+Accept: application/json
+
+### Get Bearing by Id
+GET {{BearingManagementApp.API_HostAddress}}/api/Bearings/3426099e-d938-41d8-865a-764a40bc708a
+Accept: application/json

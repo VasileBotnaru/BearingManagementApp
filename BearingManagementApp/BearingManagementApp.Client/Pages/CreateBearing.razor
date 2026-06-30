@@ -1,0 +1,47 @@
+﻿@page "/create-bearing"
+@rendermode InteractiveAuto
+@inject IDataService DataService
+@inject NavigationManager Navigation
+
+<PageTitle>Add New Bearing</PageTitle>
+
+<AuthorizeView Roles="Admin">
+<div class="row justify-content-center">
+    <div class="col-6">
+        <BearingForm IsEditMode="false" OnValidBookSubmit ="CreateNewBearing" />
+        @errorMessage
+    </div>
+</div>
+</AuthorizeView>
+
+@code {
+    private bool isLoading = false;
+    private string errorMessage = string.Empty;
+
+    private async Task CreateNewBearing(Bearing bearing)
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = string.Empty;
+            var created = await DataService.CreateBearingAsync(bearing);
+            if (created is null)
+            {
+                errorMessage = "Failed to create the bearing.";
+                return;
+            }
+
+            Navigation.NavigateTo($"/");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"An unexpected error occurred: {ex.Message}";
+            throw;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+
+    }
+}

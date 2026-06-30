@@ -1,0 +1,99 @@
+﻿@inject IDataService DataService
+
+@if (Bearing is not null)
+{
+    <EditForm Enhance="true" method="post" FormName="AddOrEditBearingForm" OnValidSubmit="AddOrEditBearing" Model="Bearing" autocomplete="off">
+        <h3>@FormTitle</h3>
+        @if(IsEditMode)
+        {    
+            <input hidden name="Bearing.Id" value="@Bearing?.Id" />
+        }
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <InputText id="name" @bind-Value="Bearing!.Name" class="form-control shadow-none" />
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label">Type</label>
+            <InputSelect id="type" @bind-Value="Bearing!.Type" class="form-control shadow-none">
+                <option value="0">Select a type</option>
+                @foreach (var category in Enum.GetValues(typeof(BearingType)))
+                {
+                    <option value="@category">@category.ToString()</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="mb-3">
+            <label for="manufacturer" class="form-label">Manufacturer</label>
+            <InputText id="manufacturer" @bind-Value="Bearing!.Manufacturer" class="form-control shadow-none" />
+        </div>
+        <div class="mb-3">
+            <label for="size" class="form-label">Size</label>
+            <InputNumber id="size" @bind-Value="Bearing!.Size" class="form-control shadow-none" />
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-success" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    @if(IsEditMode)
+                    { 
+                        <span>Editing...</span>
+                    }
+                    else
+                    {
+                        <span>Creating...</span>                            
+                    }
+                }
+                else
+                {
+                    @if (IsEditMode)
+                    {
+                        <span>Edit Bearing</span>
+                    }
+                    else
+                    {
+                        <span>Create Bearing</span>
+                    }
+                }
+            </button>
+            <a href="/" class="btn btn-secondary shadow-none ms-3">Back to List</a>
+        </div>
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public bool IsEditMode { get; set; } = false;
+
+    [Parameter]
+    public Guid BearingId { get; set; }
+
+    [Parameter]
+    public EventCallback<Bearing> OnValidBookSubmit { get; set; }
+
+    [SupplyParameterFromForm]
+    public Bearing? Bearing { get; set; }
+
+    private string FormTitle => IsEditMode ? $"Edit Bearing: {Bearing?.Name}" : "Create New Bearing";
+
+    private bool isLoading = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (IsEditMode)
+        {
+            Bearing ??= await DataService.GetBearingAsync(BearingId);            
+        }
+        else
+        {
+            Bearing ??= new Bearing();
+        }
+    }
+
+    private async Task AddOrEditBearing()
+    {
+        await OnValidBookSubmit.InvokeAsync(Bearing);        
+    }
+}

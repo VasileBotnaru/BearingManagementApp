@@ -1,0 +1,47 @@
+﻿@page "/edit/{id:guid}"
+@rendermode InteractiveAuto
+@inject IDataService DataService
+@inject NavigationManager Navigation
+
+<PageTitle>Edit Bearing</PageTitle>
+
+<AuthorizeView Roles="Admin">
+<div class="row justify-content-center">
+    <div class="col-6">
+        <BearingForm IsEditMode="true" BearingId="Id" OnValidBookSubmit="EditBearingById" />
+        @errorMessage
+    </div>
+</div>
+</AuthorizeView>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+    private bool isLoading = false;
+    private string errorMessage = string.Empty;
+
+    private async Task EditBearingById(Bearing bearing)
+    {
+            isLoading = true;
+            errorMessage = string.Empty;
+
+            try
+            {
+                var result = await DataService.UpdateBearingAsync(bearing);
+                if (!result)
+                {
+                    errorMessage = "Failed to update the bearing.";
+                    return;
+                }
+                Navigation.NavigateTo("/");
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"An unexpected error occurred: {ex.Message}";
+            }
+            finally
+            {
+                isLoading = false;
+            }
+    }
+}

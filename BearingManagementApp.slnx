@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="BearingManagementApp.Shared/BearingManagementApp.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/API/">
+    <Project Path="BearingManagementApp.API/BearingManagementApp.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Application/">
+    <Project Path="BearingManagementApp.Application/BearingManagementApp.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="BearingManagementApp.Domain/BearingManagementApp.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="BearingManagementApp.Infrastructure/BearingManagementApp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="BearingManagementApp/BearingManagementApp.Client/BearingManagementApp.Client.csproj" />
+    <Project Path="BearingManagementApp/BearingManagementApp/BearingManagementApp.Server.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="BearingManagement.Tests/BearingManagementApp.UnitTests.csproj" Id="2154ca8f-8d8a-4a19-af34-271cfe7a2e06" />
+  </Folder>
+</Solution>
