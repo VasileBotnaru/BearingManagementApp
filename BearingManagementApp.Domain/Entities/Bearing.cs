@@ -6,7 +6,7 @@ namespace BearingManagementApp.Domain.Entities;
 /// Bearing Aggregate Root
 /// Represents a bearing in the domain model.
 /// </summary>
-public class Bearing
+public class Bearing : IAggregatedRoot
 {
     // Property-only constructor for EF Core
     private Bearing() { }
@@ -42,12 +42,12 @@ public class Bearing
         };
     }
 
-    public void Update(string name, BearingType type, string manufacturer, double size)
+    public void Update(string name, BearingType type, string manufacturer, double? size)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Bearing name cannot be empty.", nameof(name));
 
-        if (size <= 0)
+        if (size is not null && size <= 0)
             throw new ArgumentException("Bearing size must be greater than zero.", nameof(size));
 
         if (string.IsNullOrWhiteSpace(manufacturer))

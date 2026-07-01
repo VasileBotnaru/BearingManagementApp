@@ -1,5 +1,4 @@
 using BearingManagementApp.Application.Features.Bearings.Commands;
-using BearingManagementApp.Domain.Enums;
 using BearingManagementApp.Domain.UnitOfWork;
 using BearingManagementApp.Shared;
 using MediatR;

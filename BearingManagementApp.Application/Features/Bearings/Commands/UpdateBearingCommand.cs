@@ -8,4 +8,4 @@ public record UpdateBearingCommand(
     string Name,
     BearingType Type,
     string Manufacturer,
-    double Size) : IRequest<Bearing?>;
+    double? Size) : IRequest<Bearing?>;
