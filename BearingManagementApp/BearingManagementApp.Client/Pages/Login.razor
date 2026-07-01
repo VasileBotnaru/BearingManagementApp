@@ -1,0 +1,61 @@
+﻿@page "/login"
+@rendermode InteractiveAuto
+@* @using BearingManagementApp.Shared.Services
+@inject ILoginService LoginService *@
+@inject NavigationManager NavigationManager
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Autentificare</h3>
+
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <div class="alert alert-danger">@errorMessage</div>
+                }
+
+                @* REZOLVARE: Folosim un formular standard cu onsubmit prevent implicit *@
+                <form @onsubmit="HandleLogin">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="text" @bind="loginModel.Email" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Parolă</label>
+                        <input type="password" @bind="loginModel.Password" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Log in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginModel loginModel = new();
+    private string? errorMessage;
+
+    private void HandleLogin()
+    {
+        if (loginModel.Email == "test@example.com" && loginModel.Password == "password123")
+        {
+            //LoginService.SetUser(loginModel.Email, "Admin");
+
+            // Forțăm reîncărcarea completă a paginii pentru a distruge query-ul '?ReturnUrl'
+            NavigationManager.NavigateTo("/", forceLoad: true);
+        }
+        else
+        {
+            errorMessage = "Email sau parolă incorectă.";
+        }
+    }
+
+    public class LoginModel
+    {
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+}

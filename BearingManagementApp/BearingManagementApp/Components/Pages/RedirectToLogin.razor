@@ -1,0 +1,10 @@
+﻿@* Shared/RedirectToLogin.razor *@
+@inject NavigationManager NavigationManager
+
+@code {
+    protected override void OnInitialized()
+    {
+        // Force navigate to /login and prevent the user from going back to the blank page
+        NavigationManager.NavigateTo("login", replace: true);
+    }
+}

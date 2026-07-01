@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <!-- Microsoft.OpenApi removed to avoid conflicts with Microsoft.AspNetCore.OpenApi source generator; use transitive dependency from Microsoft.AspNetCore.OpenApi -->
     <PackageReference Include="MediatR" Version="14.1.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
       <PrivateAssets>all</PrivateAssets>
@@ -17,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BearingManagementApp.Shared\BearingManagementApp.Shared.csproj" />
+    <ProjectReference Include="..\BearingManagementApp.Shared\BearingManagementApp.Contracts.csproj" />
     <ProjectReference Include="..\BearingManagementApp.Domain\BearingManagementApp.Domain.csproj" />
     <ProjectReference Include="..\BearingManagementApp.Infrastructure\BearingManagementApp.Infrastructure.csproj" />
     <ProjectReference Include="..\BearingManagementApp.Application\BearingManagementApp.Application.csproj" />

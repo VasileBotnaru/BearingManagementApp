@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="BearingManagementApp.Shared/BearingManagementApp.Shared.csproj" />
+    <Project Path="BearingManagementApp.Shared/BearingManagementApp.Contracts.csproj" />
   </Folder>
   <Folder Name="/src/API/">
     <Project Path="BearingManagementApp.API/BearingManagementApp.API.csproj" />
@@ -15,6 +15,7 @@
     <Project Path="BearingManagementApp.Infrastructure/BearingManagementApp.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Presentation/">
+    <Project Path="BearingManagementApp.Presentation.Shared/BearingManagementApp.Presentation.Shared.csproj" Id="f668a71c-04e4-4feb-a37e-2c0711549b6f" />
     <Project Path="BearingManagementApp/BearingManagementApp.Client/BearingManagementApp.Client.csproj" />
     <Project Path="BearingManagementApp/BearingManagementApp/BearingManagementApp.Server.csproj" />
   </Folder>

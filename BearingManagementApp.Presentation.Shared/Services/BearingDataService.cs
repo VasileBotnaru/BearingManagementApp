@@ -1,4 +1,4 @@
-﻿using BearingManagementApp.Shared;
+using BearingManagementApp.Shared;
 using BearingManagementApp.Shared.Services;
 using System.Net.Http.Json;
 

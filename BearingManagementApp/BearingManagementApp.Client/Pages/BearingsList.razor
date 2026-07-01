@@ -2,10 +2,12 @@
 @rendermode InteractiveAuto
 @using BearingManagementApp.Shared
 @using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Authorization
 @inject IDataService DataService
 @inject PersistentComponentState ApplicationState
 @inject NavigationManager Navigation
 @implements IDisposable
+@* @attribute [Authorize] *@
 
 <PageTitle>Bearings</PageTitle>
 

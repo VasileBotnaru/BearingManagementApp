@@ -14,7 +14,7 @@
 
   <ItemGroup>
 	<ProjectReference Include="..\BearingManagementApp.Domain\BearingManagementApp.Domain.csproj" />
-	<ProjectReference Include="..\BearingManagementApp.Shared\BearingManagementApp.Shared.csproj" />
+	<ProjectReference Include="..\BearingManagementApp.Shared\BearingManagementApp.Contracts.csproj" />
   </ItemGroup>
 
 </Project>
